@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Tab Tester</title>
+  <style>
+    /* Basic Layout Styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #13131f;
+      color: #ffffff;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* Tab Button Navigation */
+    .tab-menu {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .tab-btn {
+      background-color: #3d3870;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    .tab-btn:hover {
+      background-color: #9b93f0;
+    }
+    .tab-btn.active {
+      background-color: #9b93f0;
+      font-weight: bold;
+    }
+
+    /* Hidden Sections Rule */
+    .tab-content {
+      display: none;
+      background-color: #1a1a2a;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    /* Show the active tab automatically */
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Image Styling */
+    .test-img {
+      max-width: 100%;
+      height: auto;
+      margin-top: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Multi-Tab Tester Site</h1>
+
+  <!-- The Tab Buttons -->
+  <div class="tab-menu">
+    <button class="tab-btn active" onclick="openTab(event, 'home')">Home</button>
+    <button class="tab-btn" onclick="openTab(event, 'projects')">Projects</button>
+    <button class="tab-btn" onclick="openTab(event, 'contact')">Contact</button>
+  </div>
+
+  <!-- Tab Content: HOME -->
+  <div id="home" class="tab-content active">
+    <h2>Welcome Home</h2>
+    <p>This is the main dashboard of the website tester setup.</p>
+    <!-- Your testing image linked directly by filename -->
+    <img src="testing.png" alt="My Test Graphic" class="test-img">
+  </div>
+
+  <!-- Tab Content: PROJECTS -->
+  <div id="projects" class="tab-content">
+    <h2>My Projects</h2>
+    <p>Look at all the awesome websites I can host on GitHub for free!</p>
+  </div>
+
+  <!-- Tab Content: CONTACT -->
+  <div id="contact" class="tab-content">
+    <h2>Contact Me</h2>
+    <p>Email: contact@yazzmedia.com</p>
+  </div>
+
+  <!-- The Magic Script that flips the tabs -->
+  <script>
+    function openTab(evt, tabId) {
+      // Hide all tab contents
+      var contents = document.getElementsByClassName("tab-content");
+      for (var i = 0; i < contents.length; i++) {
+        contents[i].classList.remove("active");
+      }
+
+      // Remove the active glow from all buttons
+      var buttons = document.getElementsByClassName("tab-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+
+      // Show the specific tab clicked, and light up its button
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
